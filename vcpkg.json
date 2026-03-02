@@ -1,0 +1,9 @@
+{
+    "dependencies": [
+        "grpc",
+        "protobuf",
+        "openssl",
+        "nlohmann-json",
+        "sqlite3"
+    ]
+}

@@ -1,0 +1,53 @@
+{
+    "nodes": [
+        {
+            "id": 0,
+            "address": "localhost",
+            "port": 50051,
+            "public_key_path": "./keys/node0_public.pem",
+            "private_key_path": "./keys/node0_private.pem"
+        },
+        {
+            "id": 1,
+            "address": "localhost",
+            "port": 50052,
+            "public_key_path": "./keys/node1_public.pem",
+            "private_key_path": "./keys/node1_private.pem"
+        },
+        {
+            "id": 2,
+            "address": "localhost",
+            "port": 50053,
+            "public_key_path": "./keys/node2_public.pem",
+            "private_key_path": "./keys/node2_private.pem"
+        },
+        {
+            "id": 3,
+            "address": "localhost",
+            "port": 50054,
+            "public_key_path": "./keys/node3_public.pem",
+            "private_key_path": "./keys/node3_private.pem"
+        },
+        {
+            "id": 4,
+            "address": "localhost",
+            "port": 50055,
+            "public_key_path": "./keys/node4_public.pem",
+            "private_key_path": "./keys/node4_private.pem"
+        },
+        {
+            "id": 5,
+            "address": "localhost",
+            "port": 50056,
+            "public_key_path": "./keys/node5_public.pem",
+            "private_key_path": "./keys/node5_private.pem"
+        },
+        {
+            "id": 6,
+            "address": "localhost",
+            "port": 50057,
+            "public_key_path": "./keys/node6_public.pem",
+            "private_key_path": "./keys/node6_private.pem"
+        }
+    ]
+}

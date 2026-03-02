@@ -1,0 +1,106 @@
+syntax = "proto3";
+
+package pbft; 
+
+enum ClientRequestType {
+	CLIENT_REQUEST_TYPE_UNSPECIFIED = 0;
+	TRANSFER = 1; 
+	READ = 2;
+}
+
+message TransactionRequest {
+	string sender = 1;
+	string recipient = 2;
+	int32 amount = 3;
+	ClientRequestType type = 4;
+}
+
+message ClientRequest {
+	string client_id = 1;
+	int64 timestamp = 2;
+	TransactionRequest transaction = 3;
+	bytes signature = 4; // Sign(Hash(client_id, timestamp, transaction))
+}
+
+message PrePrepareRequest {
+	int32 view_number = 1;
+	int32 sequence_number = 2;
+	ClientRequest message = 3; 
+	bytes signature = 4; // Sign(Hash(view_number, sequence_number, Hash(message)))
+}
+
+message PrepareRequest {
+	int32 view_number = 1;
+	int32 sequence_number = 2;
+	int32 node_id = 3;
+	bytes client_digest = 4; // clientrequest digest
+	bytes signature = 5; // Sign(Hash(view_number, sequence_number, client_request_digest, node_id))
+}
+
+message CommitRequest {
+	int32 view_number = 1;
+	int32 sequence_number = 2;
+	int32 node_id = 3;
+	bytes client_digest = 4; // clientrequest digest
+	bytes signature = 5; // Sign(Hash(view_number, sequence_number, client_request_digest, node_id))
+}
+
+message ViewChangeRequest {
+	int32 view_number = 1;
+	int32 sequence_number = 2;
+}
+
+message NewViewRequest {
+	int32 view_number = 1;
+	int32 sequence_number = 2;
+}
+
+message ReplyRequest {
+	int32 view_number = 1;
+	int32 node_id = 2;
+	int64 timestamp = 3; // matches client request timestampj
+	string client_id = 4;
+	string result = 5; 
+	bytes signature = 6; // Sign(Hash(view_number, timestamp, result, node_id, client_id))
+}
+
+service PBFTService {
+	rpc Read(ClientRequest) returns (Ack);
+	rpc Transaction(ClientRequest) returns (Ack);
+	rpc PrePrepare(PrePrepareRequest) returns (Ack);
+	rpc Prepare(PrepareRequest) returns (Ack);
+	rpc Commit(CommitRequest) returns (Ack);
+	
+	rpc ViewChange(ViewChangeRequest) returns (Ack);
+	rpc NewView(NewViewRequest) returns (Ack);
+
+	rpc PrepareList(PrepareRequestList) returns (Ack);
+	rpc CommitList(CommitRequestList) returns (Ack);
+}
+
+service Client {
+	rpc PostReply(ReplyRequest) returns (Ack);
+}
+
+message Ack {
+}
+
+// Don't know if collector should sign certificates 
+
+message PrepareCertificate {
+	repeated PrepareRequest votes = 1;
+}
+
+message PrepareRequestList {
+	int32 view_number = 1;
+	int32 sequence_number = 2;
+	bytes client_digest = 3; 
+	repeated PrepareRequest votes = 4;
+}
+
+message CommitRequestList {
+	int32 view_number = 1;
+	int32 sequence_number = 2;
+	bytes client_digest = 3; 
+	repeated CommitRequest votes = 4;
+}

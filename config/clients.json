@@ -1,0 +1,64 @@
+{
+    "clients": [
+        {
+            "id": "clientA",
+            "port": 60001,
+            "public_key_path": "./keys/clientA_pub.pem",
+            "private_key_path": "./keys/clientA_priv.pem"
+        },
+        {
+            "id": "clientB",
+            "port": 60002,
+            "public_key_path": "./keys/clientB_pub.pem",
+            "private_key_path": "./keys/clientB_priv.pem"
+        },
+        {
+            "id": "clientC",
+            "port": 60003,
+            "public_key_path": "./keys/clientC_pub.pem",
+            "private_key_path": "./keys/clientC_priv.pem"
+        },
+        {
+            "id": "clientD",
+            "port": 60004,
+            "public_key_path": "./keys/clientD_pub.pem",
+            "private_key_path": "./keys/clientD_priv.pem"
+        },
+        {
+            "id": "clientE",
+            "port": 60005,
+            "public_key_path": "./keys/clientE_pub.pem",
+            "private_key_path": "./keys/clientE_priv.pem"
+        },
+        {
+            "id": "clientF",
+            "port": 60006,
+            "public_key_path": "./keys/clientF_pub.pem",
+            "private_key_path": "./keys/clientF_priv.pem"
+        },
+        {
+            "id": "clientG",
+            "port": 60007,
+            "public_key_path": "./keys/clientG_pub.pem",
+            "private_key_path": "./keys/clientG_priv.pem"
+        },
+        {
+            "id": "clientH",
+            "port": 60008,
+            "public_key_path": "./keys/clientH_pub.pem",
+            "private_key_path": "./keys/clientH_priv.pem"
+        },
+        {
+            "id": "clientI",
+            "port": 60009,
+            "public_key_path": "./keys/clientI_pub.pem",
+            "private_key_path": "./keys/clientI_priv.pem"
+        },
+        {
+            "id": "clientJ",
+            "port": 60010,
+            "public_key_path": "./keys/clientJ_pub.pem",
+            "private_key_path": "./keys/clientJ_priv.pem"
+        }
+    ]
+}
